@@ -178,7 +178,7 @@ body.hideL nav{display:none}body.hideL main{max-width:none}
 body.pres.hidep{--pw:0px}body.pres.hidep #ptools{display:none}
 .ptg{display:none;position:fixed;z-index:80;background:#000b;color:#fff;border:1px solid #3a4a6e;border-radius:8px;padding:6px 11px;font:700 13px sans-serif;cursor:pointer;opacity:.3;transition:opacity .2s}.ptg:hover,.ptg:focus{opacity:1}
 body.pres .ptg{display:block}
-#pTogR{top:8px;right:calc(var(--pw) + 8px)}#pTogB{bottom:8px;left:8px}#pTogF{top:8px;left:8px}
+#pTogR{top:8px;right:calc(var(--pw) + 8px)}body.pres.hidep #pTogR{top:50%;right:0;transform:translateY(-50%);opacity:.75;border-radius:10px 0 0 10px;padding:14px 8px;writing-mode:vertical-rl}.phb{display:flex;gap:6px}#pTogB{bottom:8px;left:8px}#pTogF{top:8px;left:8px}
 #pNav{display:none;position:fixed;bottom:8px;right:8px;z-index:80;gap:6px}body.pres.hidep #pNav{display:flex}#pNav .ptg{display:block;position:static;opacity:.45;font-size:16px}
 
 /* ===== v2 structured layout ===== */
@@ -280,7 +280,7 @@ function ptoolsBuild(){const s=S[cur-1];PI=[];
  ALLK=PI.map(p=>p.key);const hid=st.get('ph_'+cur,[])||[];PI=PI.filter(p=>!hid.includes(p.key));
  const sv=st.get('po_'+cur,null);
  if(sv&&sv.length){const rk=k=>{const i=sv.indexOf(k);return i<0?1e6:i};PI=PI.map((p,i)=>[p,i]).sort((x,y)=>(rk(x[0].key)-rk(y[0].key))||(x[1]-y[1])).map(x=>x[0])}
- const hd=`<div class="ph"><span>${PE?'Drag, ▲▼ or ✕':'On this slide'+(hid.length?' · '+hid.length+' hidden':'')}</span>${PE?'':'<button class="btn mini" id="pEdit" title="Reorder these items">✎ Edit</button>'}</div>`;
+ const hd=`<div class="ph"><span>${PE?'Drag, ▲▼ or ✕':'On this slide'+(hid.length?' · '+hid.length+' hidden':'')}</span>${PE?'':'<span class="phb"><button class="btn mini" id="pHide" title="Hide this panel — full-width slide (])">Hide ▸</button><button class="btn mini" id="pEdit" title="Reorder these items">✎ Edit</button></span>'}</div>`;
  if(PE){$('#ptl').innerHTML=hd+PI.map(p=>`<div class="it" draggable="true" data-key="${esc(p.key)}"><span class="gr">⋮⋮</span><span class="tx">${p.ic} ${esc(p.lb)}</span><button class="mv" data-mv="-1" title="Up">▲</button><button class="mv" data-mv="1" title="Down">▼</button><button class="mv dl" data-del="1" title="Delete from this slide">✕</button></div>`).join('')+`<div class="ed"><button class="btn pri" id="pSave">💾 Save</button><button class="btn" id="pCancel">Cancel</button><button class="btn" id="pReset">Reset order</button></div>`;return}
  $('#ptl').innerHTML=hd+PI.map((p,i)=>p.href?`<a class="btn tl" href="${p.href}" target="_blank" rel="noopener">${p.ic} Tool: ${esc(p.lb)}</a>`:`<button class="btn" data-pi="${i}" title="${esc(p.lb)}">${p.ic} ${esc(p.lb.length>34?p.lb.slice(0,32)+'…':p.lb)}</button>`).join('')}
 function pEditOn(){povClose();PE=true;ptoolsBuild()}
@@ -454,7 +454,7 @@ if(location.hash!=='#presenter'){(function(){
   else{const hide=!(cl.contains('hideL')&&cl.contains('hideR'));cl.toggle('hideL',hide);cl.toggle('hideR',hide);save();lab()}fit()};
  const g=id=>document.getElementById(id);
  g('bL').onclick=tL;g('bRt').onclick=tR;g('pTogR').onclick=tP;g('pTogB').onclick=tB;g('pTogF').onclick=focus;
- g('pTogP').onclick=()=>show(cur-1);g('pTogN').onclick=()=>show(cur+1);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pHide'))tP()});g('pTogP').onclick=()=>show(cur-1);g('pTogN').onclick=()=>show(cur+1);
  document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='f'||e.key==='F')focus();
   else if(e.key==='['){cl.contains('pres')?tB():tL()}
