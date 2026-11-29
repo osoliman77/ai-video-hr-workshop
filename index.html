@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>AI Video for HR — 120-minute Workshop</title>
+<meta name="robots" content="noindex"><script>window.AUD=1</script><title>AI Video for HR — 120-minute Workshop</title>
 <style>
 :root{--bg:#0b0f1a;--p:#121a2c;--p2:#182238;--b:#26334f;--t:#e8edf7;--m:#93a0bb;--r:#e63946;--g:#2fbf71;--y:#f0a30a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
@@ -180,6 +180,9 @@ body.pres.hidep{--pw:0px}body.pres.hidep #ptools{display:none}
 body.pres .ptg{display:block}
 #pTogR{top:8px;right:calc(var(--pw) + 8px)}body.pres.hidep #pTogR{top:50%;right:0;transform:translateY(-50%);opacity:.75;border-radius:10px 0 0 10px;padding:14px 8px;writing-mode:vertical-rl}.phb{display:flex;gap:6px}#pTogB{bottom:8px;left:8px}#pTogF{top:8px;left:8px}
 #pNav{display:none;position:fixed;bottom:8px;right:8px;z-index:80;gap:6px}body.pres.hidep #pNav{display:flex}#pNav .ptg{display:block;position:static;opacity:.45;font-size:16px}
+#lvbox{position:fixed;z-index:200;top:56px;right:12px;width:340px;max-width:92vw;background:#0b0f1af7;border:1px solid #3a4a6e;border-radius:12px;padding:14px;box-shadow:0 14px 50px #000b;display:none;font:14px/1.45 system-ui,sans-serif;color:#e8eefc}#lvbox.on{display:block}#lvbox input{width:100%;box-sizing:border-box;background:#111a30;color:#fff;border:1px solid #3a4a6e;border-radius:8px;padding:8px;margin:6px 0;font-size:12px;direction:ltr}#lvbox .r{display:flex;gap:6px;flex-wrap:wrap}.lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e53;margin-right:6px;animation:lvp 1.2s infinite}@keyframes lvp{50%{opacity:.3}}
+#lvjoin{position:fixed;inset:0;z-index:500;background:#070b16;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;font:18px/1.5 system-ui,sans-serif;padding:20px}#lvjoin.on{display:flex}#lvjoin button{font-size:20px;padding:14px 30px;border-radius:12px;border:0;background:#e53;color:#fff;cursor:pointer;font-weight:700}
+#lvbadge{position:fixed;z-index:450;bottom:8px;right:8px;background:#000c;color:#fff;border-radius:20px;padding:6px 12px;font:12px system-ui,sans-serif;display:none;align-items:center;gap:8px}#lvbadge.on{display:flex}#lvbadge button{background:#333;color:#fff;border:0;border-radius:10px;padding:2px 8px;cursor:pointer}body.lvaud #bL,body.lvaud #bRt,body.lvaud #pNotes,body.lvaud #bPV{display:none!important}
 
 /* ===== v2 structured layout ===== */
 header{flex-wrap:wrap}#prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,var(--r));transition:width .4s}
@@ -206,12 +209,12 @@ main{max-width:1500px}
 .cp{background:#14213a;border-radius:99px;padding:1px 8px;font-size:11.5px;color:#cfe0ff}
 body.hideR .lay{grid-template-columns:1fr}body.hideR .lay .right{display:none}body.hideR .lay .left{position:static;max-height:none;overflow:visible}body.hideR .lay .left .hero img{max-height:calc(100vh - 150px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block}body.hideL.hideR main{max-width:none}#bRt{display:inline-block!important}
 @media(max-width:1100px){.lay{grid-template-columns:1fr}.lay .left{position:static;max-height:none}.ban .chips{margin-left:0}}
-#bPV,#tm{display:none!important}</style></head><body>
-<header><div class="brand">AI VIDEO FOR <b>HR</b> · 120-min Workshop</div><div class="sp"></div><span class="pill" id="tm"></span><button class="btn" id="bH">🏠 Course map</button><button class="btn" id="bR">Resources</button><button class="btn" id="bL" title="Hide / show the left menu ( [ )">◧ Hide menu</button><button class="btn" id="bRt" style="display:none" title="Hide / show the materials column ( ] )">◨ Hide materials</button><button class="btn" id="bPV" title="Open the notes, timer and next slide in a second window (drag it to the laptop screen)">Presenter view ⧉</button><button class="btn pri" id="bP">Present ⛶</button><div id="prog"><i></i></div></header>
+#bPV,#tm,#bLive{display:none!important}</style></head><body>
+<header><div class="brand">AI VIDEO FOR <b>HR</b> · 120-min Workshop</div><div class="sp"></div><span class="pill" id="tm"></span><button class="btn" id="bH">🏠 Course map</button><button class="btn" id="bR">Resources</button><button class="btn" id="bLive" title="Share what you present with the audience, live">📡 Go live</button><button class="btn" id="bL" title="Hide / show the left menu ( [ )">◧ Hide menu</button><button class="btn" id="bRt" style="display:none" title="Hide / show the materials column ( ] )">◨ Hide materials</button><button class="btn" id="bPV" title="Open the notes, timer and next slide in a second window (drag it to the laptop screen)">Presenter view ⧉</button><button class="btn pri" id="bP">Present ⛶</button><div id="prog"><i></i></div></header>
 <div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
 <div id="ptools" translate="no"><div id="ptl"></div><div class="pbar"><div id="rx" translate="no"><button data-fx="clap" title="Applause (C)"><b>👏</b>Clap</button><button data-fx="great" title="Great job — confetti (G)"><b>🎉</b>Great job</button><button data-fx="right" title="Correct answer (Y)"><b>✅</b>Correct</button><button data-fx="wow" title="Wow — fanfare (W)"><b>🏆</b>Wow</button><button data-fx="wake" title="Wake up! — funny alarm (Z)"><b>😴</b>Wake up</button></div><button class="btn" id="pPrev">◀ Previous</button><span class="pill" id="pNum"></span><button class="btn" id="pNotes">Notes (N)</button><button class="btn pri" id="pNext">Next ▶</button><button class="btn" id="pExit">✕ Exit</button></div></div><div id="pov" translate="no"><button class="px" onclick="povClose()" aria-label="Close" title="Close">✕</button><div class="pin"></div></div><div id="pbrief"></div><aside class="notesp" id="notesp"></aside><div class="lb" id="lb"><img id="lbi"></div>
 <button class="ptg" id="pTogF" title="Focus: hide / show the side panel and the bottom bar (F)">⤢ Focus</button><button class="ptg" id="pTogR" title="Hide / show the right panel ( ] )">◨ Panel</button><button class="ptg" id="pTogB" title="Hide / show the bottom bar ( [ or B )">▭ Bar</button><div id="pNav"><button class="ptg" id="pTogP" title="Previous">◀</button><button class="ptg" id="pTogN" title="Next">▶</button></div>
-<div id="lady" aria-live="assertive"><div class="xrow"><button class="x" onclick="ladyHide()" aria-label="Close" title="Close">✕</button></div><div class="bub">يلا يا شباب، البريك خلصت!</div><img class="pic" src="assets/img/break_lady.webp" alt=""></div>
+<div id="lvbox" translate="no"><b>📡 Live sharing</b><div id="lvst" style="margin:6px 0"></div><div>Audience link (send it to the trainees):</div><input id="lvlink" readonly onclick="this.select()"><div class="r"><button class="btn pri" id="lvcopy">Copy link</button><button class="btn" id="lvnew">New code</button><button class="btn" id="lvstop">Stop</button><button class="btn" id="lvx">Close</button></div></div><div id="lvjoin" translate="no"><div style="font-size:28px;font-weight:700">🔴 Live session</div><div>Tap to join. You will see exactly what the presenter shows,<br>including videos and materials, in real time.</div><button id="lvgo">▶ Join the live session</button></div><div id="lvbadge" translate="no"><span id="lvbt"></span><button id="lvleave">Leave</button></div><div id="lady" aria-live="assertive"><div class="xrow"><button class="x" onclick="ladyHide()" aria-label="Close" title="Close">✕</button></div><div class="bub">يلا يا شباب، البريك خلصت!</div><img class="pic" src="assets/img/break_lady.webp" alt=""></div>
 <div id="osm" translate="no"><button class="x" onclick="osmClose()" aria-label="Close" title="Close">✕</button><button class="rp" onclick="osmStart()">↻ Replay</button>
 <div class="wrap"><div class="ph"><img src="assets/img/osama.jpg" alt="Osama Soliman"><div class="nm">Osama Soliman<small>AI EXPERT · COACH · FILMMAKER</small></div></div><div class="stage" id="osg"></div></div>
 <div class="cap" id="oscap"></div><div class="pg"><i id="ospg"></i></div></div>
@@ -462,5 +465,56 @@ if(location.hash!=='#presenter'){(function(){
  const _p=pres;pres=function(on){_p(on);if(!on){cl.remove('hidep')}fit()};
  g('bP').onclick=()=>pres(true);
 })()}
+
+// ---- LIVE: presenter publishes full state, audience follows (relay: ntfy.sh) ----
+(function(){
+const RELAY='https://ntfy.sh/',PFX='hrw26-',AURL=location.origin&&location.protocol.startsWith('http')&&/github\.io/.test(location.host)?location.href.split(/[?#]/)[0]:'https://osoliman77.github.io/ai-video-hr-workshop/';
+const AUD=!!window.AUD,q=new URLSearchParams(location.search),CODE=q.get('live');
+function mediaEl(m){if(!m)return null;if(m.s==='pov')return document.querySelector('#pov video,#pov audio');return document.querySelectorAll('main video,main audio')[m.i]||null}
+function mediaOf(el){if(!el)return null;if(el.closest&&el.closest('#pov'))return{s:'pov',i:0};const a=[...document.querySelectorAll('main video,main audio')],i=a.indexOf(el);return i<0?null:{s:'main',i:i}}
+if(!AUD){
+ const b=$('#bLive');if(!b||location.hash==='#presenter')return;
+ let on=false,code=st.get('lvcode',null),ov=null,lastM=null,fx=null,sent=0,hb=null,fail=0;
+ const topic=()=>PFX+code;
+ function link(){return AURL+'?live='+code}
+ function state(extra){const el=lastM&&mediaEl(lastM),o={n:cur,ov:ov,q:Date.now()};if(el)o.m={s:lastM.s,i:lastM.i,p:!el.paused,t:+el.currentTime.toFixed(2)};if(extra)Object.assign(o,extra);return o}
+ function send(extra){if(!on)return;fetch(RELAY+topic(),{method:'POST',body:JSON.stringify(state(extra)),keepalive:true}).then(r=>{if(r.ok){sent++;fail=0}else fail++;ui()}).catch(()=>{fail++;ui()})}
+ function ui(){$('#lvst').innerHTML=on?`<span class="lvdot"></span><b>LIVE</b> · ${sent} updates sent${fail?' · <span style="color:#f88">connection problem, retrying…</span>':''}`:'Not live.';b.textContent=on?'🔴 Live':'📡 Go live';b.classList.toggle('pri',on);$('#lvlink').value=code?link():''}
+ function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>send(),5000);ui()}
+ function stop(){if(on)send({end:1});on=false;clearInterval(hb);ui()}
+ b.onclick=()=>{$('#lvbox').classList.add('on');if(!on)start();ui()};
+ $('#lvx').onclick=()=>$('#lvbox').classList.remove('on');
+ $('#lvstop').onclick=stop;
+ $('#lvnew').onclick=()=>{const w=on;stop();code=Math.random().toString(36).slice(2,8);st.set('lvcode',code);if(w)start();ui()};
+ $('#lvcopy').onclick=()=>{const i=$('#lvlink');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}$('#lvcopy').textContent='Copied ✓';setTimeout(()=>$('#lvcopy').textContent='Copy link',1500)};
+ const _s=show;show=function(n){_s(n);ov=null;send()};
+ const _po=povOpen;povOpen=function(i){_po(i);const p=PI[i];ov=p&&p.kind!=='notes'&&p.kind!=='osm'?{lb:p.lb}:null;send()};
+ const _pc=povClose;povClose=function(){_pc();if(ov){ov=null;send()}};
+ const _fx=fxPlay;fxPlay=function(k){_fx(k);send({fx:{k:k,id:Date.now()}})};
+ ['play','pause','seeked','ended'].forEach(ev=>document.addEventListener(ev,e=>{const m=mediaOf(e.target);if(m){lastM=m;send()}},true));
+ ui();
+}else if(CODE){
+ document.body.classList.add('lvaud');
+ const J=$('#lvjoin'),B=$('#lvbadge'),T=$('#lvbt');let es=null,last=0,lastQ=0,lastFx=0,seen=0,live=false,go=false;
+ J.classList.add('on');
+ function badge(t){T.innerHTML=t;B.classList.add('on')}
+ function apply(o){
+  if(o.end){badge('⏸ The presenter ended the session');return}
+  if(o.q<lastQ)return;lastQ=o.q;seen=Date.now();
+  go=true;
+  if(o.n&&o.n!==cur){go=true;_show(o.n)}
+  const open=document.querySelector('#pov.on'),cl=open?(open.querySelector('h2')||{}).textContent||'':'';
+  if(o.ov){const j=PI.findIndex(p=>p.lb===o.ov.lb);if(j>=0&&!(open&&cl.indexOf(o.ov.lb)>-1)){_povOpen(j)}}else if(open){_povClose()}
+  if(o.m){const el=mediaEl(o.m);if(el){if(Math.abs(el.currentTime-o.m.t)>1.5&&!(o.m.p&&Math.abs(el.currentTime-o.m.t)<1.5))try{el.currentTime=o.m.t}catch(e){};if(o.m.p&&el.paused)el.play().catch(()=>{});if(!o.m.p&&!el.paused)el.pause()}}
+  if(o.fx&&o.fx.id>lastFx&&Date.now()-o.fx.id<8000){lastFx=o.fx.id;_fxPlay(o.fx.k)}
+  go=false;badge('<span class="lvdot"></span>Live · following the presenter')}
+ const _show=show,_povOpen=povOpen,_povClose=povClose,_fxPlay=fxPlay;
+ show=function(n){if(go)_show(n)};povOpen=function(i){if(go)_povOpen(i)};povClose=function(){if(go)_povClose()};
+ function conn(){if(es)es.close();es=new EventSource(RELAY+PFX+CODE+'/sse?since=latest');es.onmessage=e=>{try{const m=JSON.parse(JSON.parse(e.data).message);apply(m)}catch(x){}};es.onerror=()=>badge('Reconnecting…')}
+ $('#lvgo').onclick=()=>{J.classList.remove('on');pres(true);document.body.classList.add('hidep','hideL');badge('Waiting for the presenter to start…');conn();
+  setInterval(()=>{if(seen&&Date.now()-seen>25000)badge('⏸ Waiting for the presenter…')},5000)};
+ $('#lvleave').onclick=()=>{if(es)es.close();B.classList.remove('on');document.body.classList.remove('lvaud');show=_show;povOpen=_povOpen;povClose=_povClose;fxPlay=_fxPlay};
+}
+})();
 if(location.hash==='#presenter'){pvInit()}else{const m0=location.hash.match(/s(\d+)/);if(m0)show(+m0[1]);else home();fitBar();}
 </script></body></html>
