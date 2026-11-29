@@ -482,18 +482,18 @@ function mediaEl(m){if(!m)return null;if(m.s==='pov')return document.querySelect
 function mediaOf(el){if(!el)return null;if(el.closest&&el.closest('#pov'))return{s:'pov',i:0};const a=[...document.querySelectorAll('main video,main audio')],i=a.indexOf(el);return i<0?null:{s:'main',i:i}}
 if(!AUD){
  const b=$('#bLive');if(!b||location.hash==='#presenter')return;
- let on=false,code=st.get('lvcode',null),ov=null,lastM=null,fx=null,sent=0,hb=null,fail=0;
+ let on=false,code=st.get('lvcode2','k7q2mx'),ov=null,lastM=null,fx=null,sent=0,hb=null,fail=0;
  const topic=()=>PFX+code;
  function link(){return AURL+'?live='+code}
  function state(extra){const el=lastM&&mediaEl(lastM),o={n:cur,ov:ov,q:Date.now()};if(el)o.m={s:lastM.s,i:lastM.i,p:!el.paused,t:+el.currentTime.toFixed(2)};if(extra)Object.assign(o,extra);return o}
  function send(extra){if(!on)return;fetch(RELAY+topic(),{method:'POST',body:JSON.stringify(state(extra)),keepalive:true}).then(r=>{if(r.ok){sent++;fail=0}else fail++;ui()}).catch(()=>{fail++;ui()})}
  function ui(){$('#lvst').innerHTML=on?`<span class="lvdot"></span><b>LIVE</b> · ${sent} updates sent${fail?' · <span style="color:#f88">connection problem, retrying…</span>':''}`:'Not live.';b.textContent=on?'🔴 Live':'📡 Go live';$('#pLive').textContent=on?'🔴 Live':'📡 Go live';document.querySelectorAll('.pLv2').forEach(x=>x.textContent=on?'🔴 LIVE — open link / inbox':'📡 Go live — share with the audience');b.classList.toggle('pri',on);$('#lvlink').value=code?link():''}
- function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>send(),5000);ui()}
+ function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode2',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>send(),5000);ui()}
  function stop(){if(on)send({end:1});on=false;clearInterval(hb);ui()}
  let lvT=null;b.onclick=()=>{$('#lvbox').classList.add('on');if(!on)start();ui();clearTimeout(lvT);lvT=setTimeout(()=>$('#lvbox').classList.remove('on'),15000)};$('#pLive').onclick=()=>b.click();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pLv2'))b.click()});document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if((e.key==='l'||e.key==='L')&&document.body.classList.contains('pres'))b.click()});
  $('#lvx').onclick=()=>$('#lvbox').classList.remove('on');
  $('#lvstop').onclick=stop;
- $('#lvnew').onclick=()=>{const w=on;stop();code=Math.random().toString(36).slice(2,8);st.set('lvcode',code);if(w)start();ui()};
+ $('#lvnew').onclick=()=>{const w=on;stop();code=Math.random().toString(36).slice(2,8);st.set('lvcode2',code);if(w)start();ui()};
  $('#lvcopy').onclick=()=>{const i=$('#lvlink');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}$('#lvcopy').textContent='Copied ✓';setTimeout(()=>$('#lvcopy').textContent='Copy link',1500)};
  const _s=show;show=function(n){_s(n);ov=null;send()};
  const _po=povOpen;povOpen=function(i){_po(i);const p=PI[i];if(p&&p.kind==='osm'){send();return}ov=p&&p.kind!=='notes'?{lb:p.lb}:null;send()};const _os=osmStart;osmStart=function(){_os();ov={osm:Date.now()};send()};const _oc=osmClose;osmClose=function(){_oc();if(ov&&ov.osm){ov=null;send()}};
