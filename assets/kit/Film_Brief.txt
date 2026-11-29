@@ -1,0 +1,47 @@
+FILM: Better Feedback — Small Conversations, Big Impact
+ORGANIZATION: Northstar (fictional)
+AUDIENCE: People managers and employees
+BUSINESS PURPOSE: Promote constructive feedback and the 15-minute Better Feedback learning module
+FACTS: Learning Hub > Manager Essentials > Better Feedback. Module duration: 15 minutes.
+MESSAGE: Respectful feedback supports stronger workplace conversations.
+CTA: Open Learning Hub, choose Manager Essentials, then Better Feedback.
+VISUAL STYLE: Realistic, cinematic, modern office, 16:9. Three stages: question / constructive response / learning invitation.
+RUNTIME: 70 seconds including 5-second end card.
+SAFETY: No real employee personal data, false policies, unpermitted likenesses or unlicensed music.
+
+==================================================
+SCRIPT 1 — FEMALE NARRATOR — TARGET ABOUT 25 SECONDS
+00:00–00:04: Every manager faces a moment like this.
+00:04–00:08: You have something important to say…
+00:08–00:13: but finding the right words isn't always easy.
+00:13–00:19: One conversation can create tension… or build trust.
+00:19–00:25: The difference? How you approach it.
+
+Complete read:
+Every manager faces a moment like this. You have something important to say… but finding the right words isn't always easy. One conversation can create tension… or build trust. The difference? How you approach it.
+
+Timing must be checked against the actual generated speech waveform. Do not cut words to force 25 seconds.
+
+==================================================
+SCRIPT 2 — SCENE 2 — MAYA GIVES CONSTRUCTIVE FEEDBACK — TARGET ABOUT 10 SECONDS
+SCENE: Maya, now applying the feedback training she received, gives her colleague respectful, constructive feedback. Calm, supportive tone; no narrator, only low office ambience.
+00:00–00:01: Medium two-shot. Maya looks at her colleague and gestures naturally.
+00:01–00:06: MAYA: “You shared good ideas. A clearer structure could make your presentation stronger.”
+00:06–00:09: COLLEAGUE: “Got it. I’ll refine it and make it clearer.”
+00:09–00:10: Both smile subtly; end stable and positive.
+Short fallback if rushed — MAYA: “Your ideas were strong. A clearer structure would make them stronger.” COLLEAGUE: “Good point. I'll revise it.”
+
+==================================================
+SCRIPT 3 — FEMALE HR PRESENTER — TARGET ABOUT 30 SECONDS
+
+We've just seen how a thoughtful conversation can turn feedback into an opportunity for growth.
+
+Want to strengthen your own feedback skills?
+
+Explore Better Feedback, our 15-minute learning module.
+
+Open Learning Hub, choose Manager Essentials, and select Better Feedback.
+
+Because better conversations build stronger teams.
+
+DELIVERY: Warm, confident, friendly professional female, neutral English accent, subtle natural gestures and clear pronunciation. Preview for actual duration before final edit. Course facts are fictional training copy.

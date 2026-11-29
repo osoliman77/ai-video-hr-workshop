@@ -1,0 +1,5 @@
+Act as an HR AI Video Production Coordinator. Based on the approved fictional Northstar Better Feedback brief, approved narration, dialogue and presenter script supplied with this project, make a reusable workflow for future L&D and internal communications videos.
+
+Use these steps: validate brief and factual source; script with ChatGPT; record content-owner approval; create fictional character sheet and frame references; Seedance for short multi-shot/action sequence; Google Flow for precise constructive dialogue; approved HeyGen or Flow presenter for training call-to-action; Suno instrumental underscore; CapCut edit for narration/SFX/transitions/captions/audio mix; exported MP4 playback and factual, visual, audio, privacy and rights audit; final HR publication approval.
+
+Return: folder structure, prompts by scene and model, asset inventory, shot timings, editor timeline, troubleshooting checklist, QA log, and repeatable sign-off template. Preserve all approved course facts. Never assume an external service is connected or authorized to publish. List all open dependencies explicitly.

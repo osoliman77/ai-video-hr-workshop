@@ -1,0 +1,16 @@
+Create a 10-second ultra-photorealistic cinematic corporate training film, 16:9, with natural synchronized English character dialogue.
+
+START FRAME: Use the uploaded `Flow_Scene_02_Start_Frame.png` as the opening frame; preserve the characters, faces, wardrobe, seats, furniture, notebook, coffee cup and daylight direction.
+
+MAYA: Woman, early 30s, straight shoulder-length dark-brown hair, navy blazer, cream blouse, seated on LEFT; warm and confident, adult female English voice.
+COLLEAGUE: Man with short dark hair, trimmed beard, light-blue shirt, seated on RIGHT; attentive, adult male English voice.
+
+00:00–00:01: Begin medium two-shot. Maya looks at colleague and gestures naturally with her open hand.
+00:01–00:06: MAYA says exactly, in a calm supportive tone: “You shared good ideas. A clearer structure could make your presentation stronger.” Colleague listens without interrupting. Accurate lips and hands.
+00:06–00:09: Cut to over-the-shoulder view of colleague. He nods and replies: “Got it. I’ll refine it and make it clearer.” Precise lip-sync, distinct voice.
+00:09–00:10: Return to medium two-shot. Both smile subtly. End stable and positive for cut to HR presenter.
+
+CINEMATOGRAPHY: 50mm cinematic aesthetic; eye level; gentle natural camera motion; consistent 180-degree axis, eyelines and glass office daylight. Subtle room tone only.
+NO narration, music, captions, new people or logos. Avoid face shifts, wardrobe changes, voice swaps, extra fingers, mis-synced lips, dialogue omissions or repetitions.
+
+NOTE: 25 spoken words within 10 seconds plus acting and cuts is challenging. Inspect speech quality. If rushed, test the short alternate script file. Exact character dialogue generation depends on selected Flow model and mode.

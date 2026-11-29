@@ -1,0 +1,20 @@
+STEP 3 — CLAUDE: BUILD THE MOTION GRAPHICS (paste into Claude, attach the approved storyboard and the voice file)
+
+Build the approved storyboard as a deterministic motion-graphics video.
+
+TECH:
+- One self-contained HTML file, 1920x1080, with a single function render(t) that draws any moment t in seconds. All animation comes from t (easing curves), never from real-time timers, so every frame is repeatable.
+- Scene start/end times must come from the voice-over: [PASTE the scene timings measured from the audio]. Keep a short pause (0.3 s) between scenes.
+- Fonts: embed or use a local font; no external requests.
+- Style: dark navy background, red and cyan accents, slow moving glow behind the text, a thin progress bar at the bottom.
+- Motion: text slides up and fades in (0.7 s), cards enter one by one (0.8 s apart), numbers count up, a timeline line draws from left to right. Everything fades out 0.35 s before the next scene.
+- On-screen text exactly as in the storyboard. Do not add new facts.
+
+RENDER:
+- Capture frames at 24 fps with a headless browser (Playwright), one PNG/JPG per frame, then encode with ffmpeg: H.264, yuv420p, crf 17, 1920x1080.
+- Then mix: voice-over at normal level, optional instrumental music at about -22 dB under the voice, final loudness -16 LUFS, 48 kHz stereo AAC.
+- Output: HR_Hybrid_Work_Motion.mp4 and the HTML source file.
+
+CHECK before you send:
+- Extract 8 frames (one per scene change and one mid-scene) and look at them.
+- Confirm duration equals the audio length (+/- 0.2 s) and nothing is cut off at the edges.

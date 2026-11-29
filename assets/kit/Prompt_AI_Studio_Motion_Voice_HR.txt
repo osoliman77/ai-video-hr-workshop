@@ -1,0 +1,18 @@
+STEP 2 — GOOGLE AI STUDIO: VOICE-OVER (aistudio.google.com/generate-speech)
+
+Settings: choose one voice and keep it for every video in the series. Paste the style text below into the Style / Instructions field, then paste the narration into the text box. Run, listen, download the audio.
+
+STYLE:
+Clear, warm, professional HR announcer. Calm, confident, friendly and natural. Medium pace with short pauses between the rules. Slightly lower emphasis on numbers and dates. No advertising voice, no excitement, no music or sound effects.
+
+NARRATION (approx. 24 seconds; the scene timings follow the audio, not the other way round):
+[Scene 1] Hybrid work at Northstar starts on the first of January.
+[Scene 2] Three simple rules. Two core days in the office. Three flexible days, your choice. One team agreement with your manager.
+[Scene 3] Tuesday and Wednesday are your office days. Monday, Thursday and Friday are flexible.
+[Scene 4] Read the policy now. Agree your schedule by the fifteenth of December. Go live on the first of January.
+[Scene 5] Questions? Open the HR Hub.
+
+AFTER DOWNLOADING:
+- Listen to the whole file: numbers, dates and names must be pronounced correctly.
+- Note the length of each scene line (use a free audio editor, or ask Claude to measure silences with ffmpeg) and send those timings to Claude in Step 3.
+- Keep the voice, style and pace the same in every video.

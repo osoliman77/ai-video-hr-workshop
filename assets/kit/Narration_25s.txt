@@ -1,0 +1,11 @@
+FEMALE NARRATOR — TARGET ABOUT 25 SECONDS
+00:00–00:04: Every manager faces a moment like this.
+00:04–00:08: You have something important to say…
+00:08–00:13: but finding the right words isn't always easy.
+00:13–00:19: One conversation can create tension… or build trust.
+00:19–00:25: The difference? How you approach it.
+
+Complete read:
+Every manager faces a moment like this. You have something important to say… but finding the right words isn't always easy. One conversation can create tension… or build trust. The difference? How you approach it.
+
+Timing must be checked against the actual generated speech waveform. Do not cut words to force 25 seconds.

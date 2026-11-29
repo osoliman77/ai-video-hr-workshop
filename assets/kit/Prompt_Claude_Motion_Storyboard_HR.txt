@@ -1,0 +1,17 @@
+STEP 1 — CLAUDE: BRIEF → MOTION-GRAPHICS STORYBOARD (paste into Claude)
+
+Act as an HR motion-graphics director. Create a storyboard for a 26-second, 16:9 (1920x1080) explainer video for employees of the fictional company Northstar.
+
+TOPIC: New hybrid-work policy that starts on 1 January.
+AUDIENCE: all employees. TONE: clear, calm, practical. No jargon.
+FACTS (use only these, invent nothing):
+- 2 core days in the office: Tuesday and Wednesday
+- 3 flexible days: Monday, Thursday, Friday - employee chooses where to work
+- 1 team agreement: the manager confirms the schedule
+- Dates: read the policy now, agree schedule by 15 December, go live 1 January
+- Contact: HR Hub, hr@northstar.example
+
+Return a table with: scene number, start-end seconds, on-screen text (max 7 words per line), animation (what moves, in, out), narration line, and colour/emphasis.
+Use 5 scenes: title, three rules, week at a glance, three dates, questions / call to action.
+Design rules: dark navy background, red and cyan accents, one idea per scene, large type readable on a phone, no stock photos, no logos of real companies.
+End with a list of facts you assumed so HR can approve them before we build.

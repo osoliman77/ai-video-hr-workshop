@@ -1,0 +1,11 @@
+SCRIPT APPROVAL GATE
+[ ] Course title exactly Better Feedback
+[ ] Course length exactly 15 minutes
+[ ] Location exactly Learning Hub > Manager Essentials > Better Feedback
+[ ] No invented course policy, requirement, reward or launch date
+[ ] Speech natural and feasible for the allotted seconds
+[ ] Female narration reserved for first scene
+[ ] Direct two-character dialogue reserved for second scene
+[ ] HR presenter CTA reserved for third scene
+[ ] Reviewer, version, date and approval recorded
+Approved version: _______ Reviewer: _______ Date: _______ Status: APPROVED / REVISE

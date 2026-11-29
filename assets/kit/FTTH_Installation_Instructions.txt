@@ -1,0 +1,12 @@
+FTTH Installation
+1- Connect the Fiber Cable to the ONU device as below pictures
+2- Confirm the PON LED is green and stable and the LOS LED is OFF.
+3- Connect the Etisalat Router to the ONU using the Ethernet cable
+4- Connect the Ethernet cable to WAN port based on the router model
+   D-Link | LAN 4
+   ZTE | LAN 4
+   Huawei | LAN 1
+   TP-Link | LAN 1
+5- Confirm FTTH/ETH WAN Mode is enabled from the router configuration page
+   Some newer router models already have FTTH mode enabled and VLAN ID 40 configured by default
+   - Configure the modem with internet service username, password and VLAN ID 40 (if not already configured)

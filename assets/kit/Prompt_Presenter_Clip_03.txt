@@ -1,0 +1,5 @@
+Create an ultra-photorealistic 16:9 corporate HR presenter video using the uploaded HR_Presenter_Avatar.png as exact opening visual reference. Preserve her face, dark wavy hair, navy blazer, cream blouse, jewelry, lapel microphone and warm modern office background. She speaks directly to camera in a warm, confident, professional natural female English voice. Realistic lip synchronization, blinking, expressions and restrained hand gestures. Fixed medium eye-level shot, subtle camera movement, clear studio voice and faint room ambience. Speak ONLY the exact dialogue for this segment. No additional words, no music, subtitles, logos, people, scene cuts or facial changes.
+
+TARGET CLIP: 8s
+SPEAK EXACTLY: “Open Learning Hub, choose Manager Essentials, and select Better Feedback.”
+End cleanly after the sentence. Verify spoken text and fit; if rushed, shorten into smaller clips rather than forcing unnatural speed.

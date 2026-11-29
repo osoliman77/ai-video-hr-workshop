@@ -1,0 +1,16 @@
+Make a motion-graphics video from the attached procedure text and 7 photos.
+
+INPUT
+- Attached: FTTH_Installation_Instructions.txt (5 steps) and 7 photos (ONU front LEDs, ONU back with fiber, green SC/APC connector, ZTE and Huawei ONU labels, ZTE router back).
+
+OUTPUT
+- One MP4, 1920x1080, about 60 seconds, Egyptian Arabic voice-over, dark purple/blue style, one clear idea per scene.
+- Title scene (Arabic "تركيب الفايبر" + FTTH), then one scene per step: 1 fiber to the ONU, 2 PON green and stable / LOS off, 3 router to ONU by Ethernet, 4 WAN port by router model (D-Link LAN 4, ZTE LAN 4, Huawei LAN 1, TP-Link LAN 1), 5 router settings (FTTH/ETH WAN mode on, username, password, VLAN ID 40), closing check mark.
+- Use the real photos inside the scenes. Step counter with 5 dots. Arabic captions that follow the voice.
+
+RULES
+- Voice first, visuals follow: write the Egyptian Arabic line for each scene, I generate the voice in Google AI Studio, then you time each scene to the audio.
+- Every fact, number and port name must match the attached text exactly. Do not add steps.
+- Text readable on a phone, nothing outside the safe area. Music under the voice, no clipping.
+
+FIRST: show me the storyboard (scene, Arabic voice line, on-screen text, which photo) for approval. Do not build until I approve.

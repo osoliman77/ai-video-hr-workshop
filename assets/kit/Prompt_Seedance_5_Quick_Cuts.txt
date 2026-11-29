@@ -1,0 +1,27 @@
+Create ONE 25-second ultra-photorealistic 16:9 live-action corporate short film with FIVE distinct quick-cut shots. Use the supplied Maya character sheet and shot stills where reference-image inputs are supported. Keep Maya's face, straight shoulder-length dark-brown hair, navy blazer, cream blouse and office identity consistent. The colleague has short dark hair, a trimmed beard and a light-blue shirt. Maintain a continuous office layout from desk to corridor to glass-walled meeting room.
+
+SHOT 1 | 00:00–00:04 | THE PRESSURE
+Close cinematic shot of Maya rapidly typing feedback notes at a laptop while using her notebook. Fast but controlled camera dolly-in. Focused, serious expression. Keyboard sounds, one subtle notification.
+
+SHOT 2 | 00:04–00:08 | THE HESITATION
+HARD CUT to a medium close-up. Maya stops typing, looks toward the meeting room with uncertainty, reaches for her notebook, then pauses. Quick controlled lateral camera move.
+
+SHOT 3 | 00:08–00:13 | THE DECISION
+HARD CUT. Maya closes the notebook, stands naturally, holds the notebook and walks purposefully toward the glass meeting-room door. Dynamic tracking shot; finish with a motivated quick whip-pan. Natural footsteps.
+
+SHOT 4 | 00:13–00:19 | THE MEETING
+HARD CUT to meeting-room wide shot. Maya enters holding her notebook. Male colleague smiles and gestures to an empty chair. Maya acknowledges him, approaches; brief over-the-shoulder perspective. Maintain eyelines and axis.
+
+SHOT 5 | 00:19–00:25 | THE TURNING POINT
+HARD CUT to medium eye-level two-shot. Maya sits opposite colleague, places notebook on table, begins a calm constructive exchange with one open-hand gesture. Colleague listens and nods once. Controlled push-in; end with both visible.
+
+CAMERA / EDITING:
+Distinct, intentional hard cuts around 4, 8, 13 and 19 seconds. Fast opening, purposeful midsection, warm final image. Natural daylight, realistic 35mm cinematic look, believable motion. References are guides for individual shots, NOT a visible slideshow or collage.
+
+AUDIO:
+Generate only soft office ambience, typing, quiet notification, notebook closing, footsteps and gentle door sound. No speech, no narration, no music and no captions; approved female voiceover and Suno score will be mixed in CapCut.
+
+CONSTRAINTS:
+No face drift, wardrobe changes, extra characters, duplicated fingers, object teleportation, impossible gestures, unexplained location swaps, screen-direction reversals, generated logos, text or watermarks.
+
+IMPORTANT: Exact duration, cuts and character consistency are targets requiring inspection; provider input limits vary. If copyright or input moderation rejects a reference, diagnose which image is flagged and use original licensed inputs, not identity-filter workarounds.

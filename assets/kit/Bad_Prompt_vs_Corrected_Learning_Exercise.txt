@@ -1,0 +1,13 @@
+BAD PROMPT (DEMONSTRATE WHY IT IS AMBIGUOUS):
+“Make the same woman talk to a colleague in an office. Make it cinematic, happy, and amazing. Lots of camera movement.”
+
+DISCUSSION:
+- Who is “same woman” and what is her exact wardrobe?
+- What is the exact spoken dialogue?
+- Who speaks first, who responds, and how long?
+- What camera position and eyelines are required?
+- What must remain unchanged between shots?
+
+CORRECTED VERSION: See Prompt_Flow_10s_Dialogue.txt
+
+Facilitator should compare lip-sync, voice identity, face consistency, spatial continuity and exact spoken message. A weak prompt creates risks, not guaranteed failures.

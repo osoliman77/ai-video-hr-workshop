@@ -1,0 +1,56 @@
+# Practice Hub (Padlet): setup and instructions
+
+Goal: participants post a prompt and an image, the trainer sees it, tests it on his own accounts, and posts the result back so everyone can see it.
+
+## A. Trainer setup (about 10 minutes, before the session)
+
+1. Create a free Padlet account at padlet.com and click **Make a padlet**.
+2. Choose the **Wall** or **Shelf** layout. Shelf works well with one column per group (Group 1, Group 2, ...) or per shot (Seedance / Flow / HeyGen).
+3. In **Settings**:
+   - Turn **Attribution** on, so every post shows who wrote it, or ask for a name in the post title.
+   - Set **Comments** on, so you can reply to a post with the result.
+   - Keep the padlet link private: "Secret" or "Password". Check which level lets visitors post without an account in your Padlet plan, and test it from a second browser or phone before the session.
+   - Turn on **Content moderation / Approve posts** only if you want to approve each post first. Leave it off for a live session.
+4. Copy the padlet link and, if you used one, the password.
+5. Do a test: open the link in a private/incognito window, post a short prompt with an image, then reply to it with a result image. Confirm both are visible.
+6. The link is already on the last slide of the site.
+
+## B. Message to send participants (copy and paste)
+
+> Practice hub: https://padlet.com/osoliman77/practice-hub-ai-video-for-hr-s025w08j5f06q8lezheh
+> Password (if any): [PASSWORD]
+>
+> 1. Open the link and click the **+** button.
+> 2. In the **title** write your name and group. Example: "Sara – Group 2 – Shot 3".
+> 3. In the **body** paste your full prompt (copy it from the kit and change what you need).
+> 4. Click **attach** and add your reference image (character, start frame, or product photo).
+> 5. Click away to publish. Your post appears on the screen.
+> 6. Wait for the trainer's reply under your post: it will contain the generated result. You can reply back with feedback.
+
+## C. Prompt template participants should paste
+
+```
+SHOT: [number and one-line description]
+TOOL: [Seedance / Google Flow / HeyGen]
+CHARACTER: [paste the exact character description]
+ACTION: [one clear action]
+CAMERA: [one camera move]
+DIALOGUE / NARRATION: [exact words, or "none"]
+AVOID: [text on screen, extra people, logos]
+REFERENCE IMAGE: attached
+```
+
+## D. How the trainer runs the loop live
+
+1. Keep the padlet open on a second screen. Pick one post at a time.
+2. Read the prompt aloud and ask the group: "What will this produce? What could go wrong?" (this gets everyone thinking).
+3. Run it on your own account and share the screen while it generates.
+4. Download the result and **reply under the post** with the video or image.
+5. Ask the author and one other person for one improvement. Then move to the next post.
+6. Limit: 5–7 minutes per post. If you have many posts, pick one per group and tell the others you will run theirs after the session.
+
+## E. Safety rules to say out loud
+
+- Participants never receive your logins. They only post text and images.
+- Ask them not to upload photos of real people without permission, celebrities, logos, or confidential company material.
+- You decide what runs on your accounts. Credits are limited, so run one attempt per post.

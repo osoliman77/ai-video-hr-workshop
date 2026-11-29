@@ -1,0 +1,22 @@
+MASTER IDENTITY — MAYA
+Fictional professional manager, early 30s; straight shoulder-length dark-brown hair, natural makeup, navy blazer, cream blouse, dark trousers. Maintain same face, hair, outfit and proportions across images.
+
+CHARACTER SHEET PROMPT:
+Create a photorealistic character reference sheet for a fictional corporate manager named Maya, early 30s, straight shoulder-length dark-brown hair, navy blazer, cream blouse, dark trousers, natural makeup. Show front, three-quarter and right-profile portraits with consistent face, hair and proportions, soft neutral studio lighting, light gray background, no additional people. 16:9.
+
+SHOT 1 IMAGE PROMPT — PRESSURE:
+Maya at her office desk writing feedback notes in a notebook while typing on a laptop. Concentrated expression, realistic hands, soft daylight, 16:9 cinematic tight medium close-up. Match approved character identity, navy blazer and cream blouse. No visible readable laptop text.
+
+SHOT 2 IMAGE PROMPT — HESITATION:
+Same Maya at same desk, hesitating and looking toward the meeting room, hand on notebook, laptop and furnishings continuous, medium close-up, soft daylight, 16:9 photorealistic.
+
+SHOT 3 IMAGE PROMPT — DECISION:
+Same Maya walking toward a glass-walled meeting room with dark notebook, full/three-quarter body tracking-frame composition, consistent outfit and office, 16:9 photorealistic.
+
+SHOT 4 IMAGE PROMPT — MEETING:
+Maya enters the meeting room; friendly male colleague with short dark hair, trimmed beard and light-blue shirt invites her to a chair. Glass walls and natural light, medium-wide shot, 16:9 photorealistic.
+
+SHOT 5 IMAGE PROMPT — TURNING POINT:
+Maya seated across from same male colleague in light-blue shirt, calm open-hand gesture, colleague listening with warm smile; notebook visible, soft daylight and same meeting room, eye-level two-shot, 16:9 photorealistic.
+
+NOTE: Supplied Shot 5 still features a darker male jacket, not the light-blue shirt specified in the revised prompts. Consider regenerating it to maintain continuity with Scene 2.

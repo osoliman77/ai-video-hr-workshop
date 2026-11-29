@@ -1,0 +1,9 @@
+PRIMARY 10-SECOND CHARACTER DIALOGUE
+MAYA: “You shared good ideas. A clearer structure could make your presentation stronger.”
+COLLEAGUE: “Got it. I’ll refine it and make it clearer.”
+
+SHORTER FALLBACK IF CLIPPED / RUSHED
+MAYA: “Your ideas were strong. A clearer structure would make them stronger.”
+COLLEAGUE: “Good point. I'll revise it.”
+
+No female narrator in Scene 2. Leave only low office ambience under speech.

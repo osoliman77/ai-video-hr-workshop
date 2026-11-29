@@ -1,0 +1,87 @@
+# Prompt: turn any training material into an interactive presenter website
+
+*By Claude*
+
+How to use: open a new chat in Claude (or another AI that can build files), attach your training material (slides, PDF, Word, notes, images, videos), paste the prompt below, and fill in the [BRACKETS]. Then review the result and ask for changes one at a time.
+
+---
+
+## THE PROMPT (copy from here)
+
+You are a senior instructional designer and front-end developer. Build me an interactive presenter website from the training material I attached. The website is my teaching cockpit: I will use it live in front of a group, and I also want participants to be able to follow along.
+
+### 1. About my training
+- Title: [TRAINING TITLE]
+- Audience: [WHO THEY ARE, LEVEL, HOW MANY]
+- Total length: [e.g. 120 minutes], including a [10]-minute break after about half of the time
+- Delivery: [in a room / online / hybrid]
+- Language of the slides and website: [English]. Language of my speaker notes: [English / Arabic (Egyptian) / both]
+- Goal of the session: [ONE SENTENCE: what participants can do at the end]
+- Brand colours and tone: [e.g. dark theme with red accent, professional but friendly]
+
+### 2. Read the material first
+1. Read everything I attached. Do not invent facts. If something is missing or unclear, list your questions at the end instead of guessing.
+2. Propose the slide list first (number, title, time slot, minutes, one line on the purpose) and wait for my approval before building. Times must add up to my total length and include the break.
+3. Keep each slide to ONE idea. Aim for roughly [15-25] slides.
+
+### 3. What the website must do
+Build one self-contained site: `index.html` plus an `assets/` folder (images, media, files). No server, no build step, no external libraries or CDN links, so it works offline by double-clicking the file. The output must be responsive and readable on a projector.
+
+**Main view**
+- Left sidebar listing all slides: number, title, time slot, minutes. Highlight the current slide. Show small icons for slides that have video or audio.
+- For each slide, show the slide picture as the hero (large, click to zoom), then the title, time and minutes, then cards for the content below.
+- Next/previous buttons and keyboard arrows. A progress and time indicator (minutes used vs. target).
+
+**Content cards (use as needed per slide)**
+- Videos and audio players, with a download link.
+- Image galleries with zoom.
+- Copy-ready text blocks (prompts, scripts, checklists) with a "Copy" button.
+- Checklists I can tick during the session (saved in the browser).
+- Notes or warnings in a highlighted box.
+- Links to files in the assets folder (PDF, text kits, templates).
+
+**Speaker notes on every slide (this is the most important part)**
+Write them in organised bullets, never long paragraphs, in three sections:
+1. 🎤 What to say to the participants: 3-6 short bullets in my own spoken style.
+2. 💡 Tips and tricks: 3-5 practical tips, common mistakes, and shortcuts.
+3. 🙌 Engaging people: 1-2 concrete activities for this slide, such as a question to ask, a vote, a pair or group task with a time limit, a live demo using a participant's real example, a "find the mistake" game, or a one-sentence reflection. Prefer activities where participants DO something over listening.
+Also add for each slide: "What to do now" (one line of action for me) and "Next" (one line that introduces the following slide).
+
+**Presenter tools**
+- Present mode (full screen, hides menus), with a button and keyboard shortcut.
+- A second window called Presenter view that shows my notes, the timer and the next slide, so I can use it on my laptop while participants see only the slide.
+- A countdown timer for breaks and group tasks (I choose the minutes), with a clear sound or message when time is up.
+- Reaction buttons for live feedback (Clap, Great job, Correct, Wow) that play a short sound and a simple on-screen effect when I click or press a key.
+- A "Resources" page that lists every file, video and kit in one place.
+- A recap slide at the end that lists what we learned.
+- A small footer on every page that says "By Claude".
+
+**Quality**
+- Clean modern design, high contrast, big readable fonts, smooth but subtle animations.
+- Arabic text must display right-to-left correctly if I use Arabic notes.
+- Test the site: no console errors, all links and media paths work, every slide opens, notes show correctly in normal, Present and Presenter views.
+
+### 4. How to organise the files
+- `index.html` (the website)
+- `assets/slides/` (one picture per slide, numbered 01.jpg, 02.jpg ...)
+- `assets/media/` (videos and audio)
+- `assets/img/` (other images)
+- `assets/kit/` (text files, templates, PDFs to download)
+Keep file names simple, with no spaces.
+
+### 5. How we work together
+1. First show me the proposed slide list and timings. Wait for my approval.
+2. Then build the site and give me the files.
+3. Then I will ask for changes one by one (for example "move slide 7 after slide 12", "replace slide 2's picture", "add notes to every slide"). Change only what I ask and tell me what you changed. Keep a backup of the previous version before each change.
+4. When you finish, tell me what is complete, what is missing, and what you need from me (images, videos, facts to confirm).
+
+### 6. My extra requirements
+[ADD ANYTHING SPECIFIC: for example a hands-on workshop with a workbook, a quiz at the end, a trainer introduction slide, company logo, a "Heads-up" warning box, and so on.]
+
+---
+
+## Tips before you paste it
+- The more material you attach, the better the notes will be.
+- If you have no slide pictures yet, ask the AI to also design a 16:9 picture for each slide (title, key points, one visual), then place them in `assets/slides/`.
+- Ask for the notes in the language you actually speak in front of the group.
+- After the first version, test it on the projector or screen you will use, and run through the Present and Presenter views once before the session.
