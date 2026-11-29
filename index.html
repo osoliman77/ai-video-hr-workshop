@@ -479,7 +479,9 @@ if(location.hash!=='#presenter'){(function(){
 
 // ---- LIVE: presenter publishes full state, audience follows (relay: ntfy.sh) ----
 (function(){
-const RELAY='https://ntfy.sh/',PFX='hrw26-',AURL='https://osoliman77.github.io/ai-video-hr-workshop/';
+const RELAYS=['https://ntfy.sh/','https://ntfy.envs.net/'],PFX='hrw26-',AURL='https://osoliman77.github.io/ai-video-hr-workshop/';
+let ri=0;async function pubAny(path,init){for(let k=0;k<RELAYS.length;k++){const i=(ri+k)%RELAYS.length;try{const r=await fetch(RELAYS[i]+path,init);if(r.ok){ri=i;return r}}catch(e){}}throw 0}
+function subAll(path,onmsg,onall){let bad=0;return RELAYS.map(rl=>{const e=new EventSource(rl+path);e.onmessage=onmsg;e.onerror=()=>{if(onall&&++bad>=RELAYS.length){bad=0;onall()}};e.onopen=()=>{bad=0};return e})}
 const AUD=!!window.AUD,q=new URLSearchParams(location.search),CODE=q.get('live');
 function mediaEl(m){if(!m)return null;if(m.s==='pov')return document.querySelector('#pov video,#pov audio');return document.querySelectorAll('main video,main audio')[m.i]||null}
 function mediaOf(el){if(!el)return null;if(el.closest&&el.closest('#pov'))return{s:'pov',i:0};const a=[...document.querySelectorAll('main video,main audio')],i=a.indexOf(el);return i<0?null:{s:'main',i:i}}
@@ -490,7 +492,7 @@ if(!AUD){
  function link(){return AURL+'?live='+code}
  function state(extra){const el=lastM&&mediaEl(lastM),o={n:cur,ov:ov,q:Date.now()};if(el)o.m={s:lastM.s,i:lastM.i,p:!el.paused,t:+el.currentTime.toFixed(2)};if(extra)Object.assign(o,extra);return o}
  let px={},tm=null;function send(extra){if(!on&&!(extra&&extra.end))return;if(extra)Object.assign(px,extra);if(tm)return;tm=setTimeout(flush,350)}
- function flush(){tm=null;const body=JSON.stringify(state(px));px={};fetch(RELAY+topic(),{method:'POST',body:body}).then(r=>{if(r.ok){sent++;fail=0;ui()}else throw 0}).catch(()=>{fail++;ui();if(on&&!tm)tm=setTimeout(flush,6000)})}
+ function flush(){tm=null;const body=JSON.stringify(state(px));px={};pubAny(topic(),{method:'POST',body:body}).then(r=>{sent++;fail=0;ui()}).catch(()=>{fail++;ui();if(on&&!tm)tm=setTimeout(flush,6000)})}
  function ui(){$('#lvst').innerHTML=on?`<span class="lvdot"></span><b>LIVE</b> · ${sent} updates sent${fail?' · <span style="color:#f88">connection problem, retrying…</span>':''}`:'Not live.';b.textContent=on?'🔴 Live':'📡 Go live';$('#pLive').textContent=on?'🔴 Live':'📡 Go live';document.querySelectorAll('.pLv2').forEach(x=>x.textContent=on?'🔴 LIVE — open link / inbox':'📡 Go live — share with the audience');b.classList.toggle('pri',on);$('#lvlink').value=code?link():''}
  function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode2',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>{const el=lastM&&mediaEl(lastM);if(el&&!el.paused)send()},20000);ui()}
  function stop(){if(on)send({end:1});on=false;clearInterval(hb);ui()}
@@ -513,12 +515,12 @@ if(!AUD){
  function rin(){$('#lvil').innerHTML=items.length?items.map((x,i)=>`<div class="it"><span class="nm">${esc(x.name||'Trainee')}</span><div>${esc(x.text)}</div>${x.img?`<img src="${x.img}" data-i="${i}" alt="">`:''}<div style="display:flex;gap:6px"><button class="btn mini" data-sh="${i}">📺 Show to everyone</button></div></div>`).join('')+(shown?'<button class="btn" id="lvhide">Hide shared item from everyone</button>':''):'<div style="opacity:.7;margin-top:8px">Nothing yet. Trainees send text or a photo with the “Share” button.</div>';
   const bl=$('#lvbell');bl.textContent='📥 '+unread+' new';bl.classList.toggle('on',on&&unread>0&&!$('#lvin').classList.contains('on'))}
  function inOpen(t){const b=$('#lvin');b.classList.toggle('on',t===undefined?!b.classList.contains('on'):t);if(b.classList.contains('on'))unread=0;rin()}
- function inConn(){if(ies)ies.close();ies=new EventSource(RELAY+inTopic()+'/sse?since=2h');ies.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message')addIn(m)}catch(x){}}}
+ function inConn(){if(ies)ies.forEach(e=>e.close());ies=subAll(inTopic()+'/sse?since=2h',e=>{try{const m=JSON.parse(e.data);if(m.event==='message')addIn(m)}catch(x){}})}
  $('#lvbell').onclick=()=>inOpen(true);$('#lvinx').onclick=()=>inOpen(false);
  document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='i'||e.key==='I')if(on)inOpen()});
  document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-sh]');if(s){const x=items[+s.dataset.sh];shown={t:x.text,n:x.name,u:x.img,id:Date.now()};send();rin();return}if(e.target.id==='lvhide'){shown=null;send();rin();return}const im=e.target.closest&&e.target.closest('#lvil img');if(im)window.open(im.src,'_blank')});
  const _st=state;state=function(x){const o=_st(x);if(shown)o.sh=shown;return o};
- const _start=start,_stop=stop;start=function(){_start();inConn()};stop=function(){_stop();if(ies)ies.close()};
+ const _start=start,_stop=stop;start=function(){_start();inConn()};stop=function(){_stop();if(ies)ies.forEach(e=>e.close())};
  const _ui=ui;ui=function(){_ui();const lb=$('#lvst');if(on&&lb&&!document.getElementById('lvopen'))lb.insertAdjacentHTML('afterend','<button class="btn" id="lvopen" style="margin-bottom:6px">📥 Trainee inbox (I)</button>')};document.addEventListener('click',e=>{if(e.target.id==='lvopen')inOpen(true)});
  ui();
 }else if(CODE){
@@ -543,18 +545,18 @@ if(!AUD){
  show=function(n){if(go)_show(n)};povOpen=function(i){if(go)_povOpen(i)};povClose=function(){if(go)_povClose()};
 
  // share to presenter
- const IN=RELAY+PFX+CODE+'-in';let shownId=0;
+ const IN=PFX+CODE+'-in';let shownId=0;
  $('#lvfab').onclick=()=>{$('#lvss').textContent='';$('#lvshare').classList.add('on')};$('#lvsc').onclick=()=>$('#lvshare').classList.remove('on');
  function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.72)};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(f)})}
  $('#lvsend').onclick=async()=>{const n=$('#lvsn').value.trim(),t=$('#lvst2').value.trim(),f=$('#lvsf').files[0],s=$('#lvss');if(!t&&!f){s.textContent='Write something or choose a photo.';return}
   s.textContent='Sending…';const msg='u:'+encodeURIComponent(n)+'|'+encodeURIComponent(t);
-  try{let r;if(f){const b=await shrink(f);r=await fetch(IN,{method:'PUT',headers:{'Filename':'photo.jpg','X-Message':msg.slice(0,3000)},body:b})}else r=await fetch(IN,{method:'POST',body:msg});
-   if(!r.ok)throw 0;s.textContent='Sent ✓';$('#lvst2').value='';$('#lvsf').value='';setTimeout(()=>$('#lvshare').classList.remove('on'),900)}catch(e){s.textContent='Could not send. Try again.'}};
- function conn(){if(es)es.close();es=new EventSource(RELAY+PFX+CODE+'/sse?since=latest');es.onmessage=e=>{try{const m=JSON.parse(JSON.parse(e.data).message);apply(m)}catch(x){}};es.onerror=()=>badge('Reconnecting…')}
+  try{let r;if(f){const b=await shrink(f);r=await pubAny(IN,{method:'PUT',headers:{'Filename':'photo.jpg','X-Message':msg.slice(0,3000)},body:b})}else r=await pubAny(IN,{method:'POST',body:msg});
+   s.textContent='Sent ✓';$('#lvst2').value='';$('#lvsf').value='';setTimeout(()=>$('#lvshare').classList.remove('on'),900)}catch(e){s.textContent='Could not send. Try again.'}};
+ function conn(){if(es)es.forEach(e=>e.close());es=subAll(PFX+CODE+'/sse?since=latest',e=>{try{const m=JSON.parse(JSON.parse(e.data).message);apply(m)}catch(x){}},()=>badge('Reconnecting…'))}
  function fs(){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}
  $('#lvfs').onclick=fs;
  $('#lvgo').onclick=()=>{J.classList.remove('on');pres(true);document.body.classList.add('hidep','hideL','nobr');fitBar();fs();$('#lvwait').classList.add('on');badge('Waiting for the presenter to start…');conn();};
- $('#lvleave').onclick=()=>{if(es)es.close();B.classList.remove('on');document.body.classList.remove('lvaud');show=_show;povOpen=_povOpen;povClose=_povClose;fxPlay=_fxPlay};
+ $('#lvleave').onclick=()=>{if(es)es.forEach(e=>e.close());B.classList.remove('on');document.body.classList.remove('lvaud');show=_show;povOpen=_povOpen;povClose=_povClose;fxPlay=_fxPlay};
 }
 })();
 if(location.hash==='#presenter'){pvInit()}else{const m0=location.hash.match(/s(\d+)/);if(m0)show(+m0[1]);else home();fitBar();}
