@@ -479,7 +479,7 @@ if(location.hash!=='#presenter'){(function(){
 
 // ---- LIVE: presenter publishes full state, audience follows (relay: ntfy.sh) ----
 (function(){
-const RELAY='https://ntfy.sh/',PFX='hrw26-',AURL=location.origin&&location.protocol.startsWith('http')&&/github\.io/.test(location.host)?location.href.split(/[?#]/)[0]:'https://osoliman77.github.io/ai-video-hr-workshop/';
+const RELAY='https://ntfy.sh/',PFX='hrw26-',AURL='https://osoliman77.github.io/ai-video-hr-workshop/';
 const AUD=!!window.AUD,q=new URLSearchParams(location.search),CODE=q.get('live');
 function mediaEl(m){if(!m)return null;if(m.s==='pov')return document.querySelector('#pov video,#pov audio');return document.querySelectorAll('main video,main audio')[m.i]||null}
 function mediaOf(el){if(!el)return null;if(el.closest&&el.closest('#pov'))return{s:'pov',i:0};const a=[...document.querySelectorAll('main video,main audio')],i=a.indexOf(el);return i<0?null:{s:'main',i:i}}
@@ -489,9 +489,10 @@ if(!AUD){
  const topic=()=>PFX+code;
  function link(){return AURL+'?live='+code}
  function state(extra){const el=lastM&&mediaEl(lastM),o={n:cur,ov:ov,q:Date.now()};if(el)o.m={s:lastM.s,i:lastM.i,p:!el.paused,t:+el.currentTime.toFixed(2)};if(extra)Object.assign(o,extra);return o}
- function send(extra){if(!on)return;fetch(RELAY+topic(),{method:'POST',body:JSON.stringify(state(extra)),keepalive:true}).then(r=>{if(r.ok){sent++;fail=0}else fail++;ui()}).catch(()=>{fail++;ui()})}
+ let px={},tm=null;function send(extra){if(!on&&!(extra&&extra.end))return;if(extra)Object.assign(px,extra);if(tm)return;tm=setTimeout(flush,350)}
+ function flush(){tm=null;const body=JSON.stringify(state(px));px={};fetch(RELAY+topic(),{method:'POST',body:body}).then(r=>{if(r.ok){sent++;fail=0;ui()}else throw 0}).catch(()=>{fail++;ui();if(on&&!tm)tm=setTimeout(flush,6000)})}
  function ui(){$('#lvst').innerHTML=on?`<span class="lvdot"></span><b>LIVE</b> · ${sent} updates sent${fail?' · <span style="color:#f88">connection problem, retrying…</span>':''}`:'Not live.';b.textContent=on?'🔴 Live':'📡 Go live';$('#pLive').textContent=on?'🔴 Live':'📡 Go live';document.querySelectorAll('.pLv2').forEach(x=>x.textContent=on?'🔴 LIVE — open link / inbox':'📡 Go live — share with the audience');b.classList.toggle('pri',on);$('#lvlink').value=code?link():''}
- function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode2',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>send(),5000);ui()}
+ function start(){if(!code){code=Math.random().toString(36).slice(2,8);st.set('lvcode2',code)}on=true;ov=null;send();clearInterval(hb);hb=setInterval(()=>{const el=lastM&&mediaEl(lastM);if(el&&!el.paused)send()},20000);ui()}
  function stop(){if(on)send({end:1});on=false;clearInterval(hb);ui()}
  let lvT=null;b.onclick=()=>{$('#lvbox').classList.add('on');if(!on)start();ui();clearTimeout(lvT);lvT=setTimeout(()=>$('#lvbox').classList.remove('on'),15000)};$('#pLive').onclick=()=>b.click();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.pLv2'))b.click()});document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if((e.key==='l'||e.key==='L')&&document.body.classList.contains('pres'))b.click()});
  $('#lvx').onclick=()=>$('#lvbox').classList.remove('on');
@@ -552,8 +553,7 @@ if(!AUD){
  function conn(){if(es)es.close();es=new EventSource(RELAY+PFX+CODE+'/sse?since=latest');es.onmessage=e=>{try{const m=JSON.parse(JSON.parse(e.data).message);apply(m)}catch(x){}};es.onerror=()=>badge('Reconnecting…')}
  function fs(){const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})}
  $('#lvfs').onclick=fs;
- $('#lvgo').onclick=()=>{J.classList.remove('on');pres(true);document.body.classList.add('hidep','hideL','nobr');fitBar();fs();$('#lvwait').classList.add('on');badge('Waiting for the presenter to start…');conn();
-  setInterval(()=>{if(seen&&Date.now()-seen>25000)badge('⏸ Waiting for the presenter…')},5000)};
+ $('#lvgo').onclick=()=>{J.classList.remove('on');pres(true);document.body.classList.add('hidep','hideL','nobr');fitBar();fs();$('#lvwait').classList.add('on');badge('Waiting for the presenter to start…');conn();};
  $('#lvleave').onclick=()=>{if(es)es.close();B.classList.remove('on');document.body.classList.remove('lvaud');show=_show;povOpen=_povOpen;povClose=_povClose;fxPlay=_fxPlay};
 }
 })();
